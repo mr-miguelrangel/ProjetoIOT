@@ -1,0 +1,184 @@
+ERC report (2026-12-03T14:15:06, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(1000 mils, 2500 mils): Symbol #PWR01 Hidden pin  [placa_slave_GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(1000 mils, 2500 mils): Symbol #PWR01 [placa_slave_GND_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(1300 mils, 2700 mils): Symbol #PWR02 [placa_slave_+3V3_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(2300 mils, 3350 mils): Symbol U1 [root_0_placa_slave_Heltec_WiFi_LoR...]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(2300 mils, 3350 mils): Symbol U1 [root_0_placa_slave_Heltec_WiFi_LoR...]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(3300 mils, 2500 mils): Symbol #PWR03 [placa_slave_GND_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(4400 mils, 2550 mils): Symbol R2 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4400 mils, 2550 mils): Symbol R2 [root_0_placa_slave_R_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(4400 mils, 3250 mils): Symbol R3 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4400 mils, 3250 mils): Symbol R3 [root_0_placa_slave_R_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(4400 mils, 3950 mils): Symbol R4 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4400 mils, 3950 mils): Symbol R4 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4550 mils, 1000 mils): Symbol #PWR04 [placa_slave_+3V3_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4550 mils, 1300 mils): Symbol #PWR05 [placa_slave_GND_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(4600 mils, 5150 mils): Symbol TP1 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4600 mils, 5150 mils): Symbol TP1 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4600 mils, 5300 mils): Symbol #PWR06 [placa_slave_GND_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4800 mils, 2550 mils): Symbol #PWR07 [placa_slave_GND_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4800 mils, 3250 mils): Symbol #PWR08 [placa_slave_GND_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4800 mils, 3950 mils): Symbol #PWR09 [placa_slave_GND_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(4900 mils, 1150 mils): Symbol J1 [root_0_placa_slave_DHT11_Conn_01x04_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(4900 mils, 1150 mils): Symbol J1 [root_0_placa_slave_DHT11_Conn_01x04_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(5100 mils, 2550 mils): Symbol D1 [root_0_placa_slave_LED_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5100 mils, 2550 mils): Symbol D1 [root_0_placa_slave_LED_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(5100 mils, 3250 mils): Symbol D2 [root_0_placa_slave_LED_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5100 mils, 3250 mils): Symbol D2 [root_0_placa_slave_LED_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(5100 mils, 3950 mils): Symbol D3 [root_0_placa_slave_LED_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5100 mils, 3950 mils): Symbol D3 [root_0_placa_slave_LED_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(5200 mils, 5150 mils): Symbol TP2 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5200 mils, 5150 mils): Symbol TP2 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5200 mils, 5300 mils): Symbol #PWR010 [placa_slave_+3V3_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5800 mils, 850 mils): Symbol #PWR011 [placa_slave_+3V3_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(5800 mils, 1150 mils): Symbol R1 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5800 mils, 1150 mils): Symbol R1 [root_0_placa_slave_R_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(5800 mils, 5150 mils): Symbol TP3 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(5800 mils, 5150 mils): Symbol TP3 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6400 mils, 850 mils): Symbol #PWR012 [placa_slave_+3V3_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(6400 mils, 1150 mils): Symbol C1 [root_0_placa_slave_C_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6400 mils, 1150 mils): Symbol C1 [root_0_placa_slave_C_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6400 mils, 1450 mils): Symbol #PWR013 [placa_slave_GND_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(6400 mils, 5150 mils): Symbol TP4 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6400 mils, 5150 mils): Symbol TP4 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6900 mils, 2450 mils): Symbol #PWR014 [placa_slave_GND_BAR]
+[multiple_net_names]: Both placa_slave_+3V3 and placa_slave_GND are attached to the same items; placa_slave_+3V3 will be used in the netlist
+    ; warning
+    @(5200 mils, 5300 mils): Symbol #PWR010 Hidden pin  [placa_slave_+3V3, Power input, Line]
+    @(6900 mils, 2450 mils): Symbol #PWR014 Hidden pin  [placa_slave_GND, Power input, Line]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(6900 mils, 2750 mils): Symbol R6 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6900 mils, 2750 mils): Symbol R6 [root_0_placa_slave_R_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(6900 mils, 3500 mils): Symbol R5 [root_0_placa_slave_R_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(6900 mils, 3500 mils): Symbol R5 [root_0_placa_slave_R_]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(7000 mils, 5150 mils): Symbol TP5 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(7000 mils, 5150 mils): Symbol TP5 [root_0_placa_slave_TestPoint_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(7500 mils, 2850 mils): Symbol #PWR015 [placa_slave_GND_BAR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'placa_slave-import-fps'
+    ; warning
+    @(7500 mils, 3150 mils): Symbol C2 [root_0_placa_slave_C_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(7500 mils, 3150 mils): Symbol C2 [root_0_placa_slave_C_]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(8200 mils, 850 mils): Symbol #PWR016 [placa_slave_PWR_FLAG_EARTH]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(8200 mils, 1050 mils): Symbol #PWR017 [placa_slave_+3V3_BAR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(8800 mils, 850 mils): Symbol #PWR018 [placa_slave_PWR_FLAG_EARTH]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'placa_slave-altium-import'
+    ; warning
+    @(8800 mils, 1050 mils): Symbol #PWR019 [placa_slave_GND_BAR]
+
+ ** ERC messages: 57  Errors 1  Warnings 56
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
