@@ -73,6 +73,7 @@ static bool enviandoRespostaAuxiliar = false; // Flag genérica: true enquanto e
                                                // (garante que o OnTxDone devolva o rádio pro RX
                                                //  independente do estado da máquina principal)
 static bool paiRespondendo = false;
+static uint32_t totalAcksPai = 0;  // Cada ACK do pai faz o LED azul piscar (led_status.cpp)
 static uint32_t timestampSucessoMs = 0;
 
 // Variáveis de eleição na janela de busca
@@ -397,6 +398,7 @@ void lora_mesh_receber_pacote(uint8_t* payload, uint16_t size, int16_t rssi, int
         }
         paiRespondendo = true;
         ultimoContatoPaiMs = millis();
+        ++totalAcksPai;
         Serial.printf("[MESH-ACK] Bloco %lu confirmado pelo pai %u.\n",
                       (unsigned long)ProtocoloMesh::sequencia(singleSlot.valoresPinos), meuPaiID);
         confirmarBloco();
@@ -481,6 +483,14 @@ static void processarOfertaSlave() {
 
 bool lora_mesh_radio_dormindo() {
   return radioDormindo;
+}
+
+bool lora_mesh_tem_rota() {
+  return dispositivoOnline && meuPaiID != 65535 && paiRespondendo;
+}
+
+uint32_t lora_mesh_total_acks() {
+  return totalAcksPai;
 }
 
 static void processarSonoRadio() {

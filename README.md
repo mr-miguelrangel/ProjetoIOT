@@ -91,7 +91,8 @@ As duas placas são **Heltec WiFi LoRa 32 (V3)**. Cada pasta abre direto na Ardu
 | PubSubClient (Nick O'Leary) | gerenciador de bibliotecas | ✓ | |
 | DHT sensor library + Adafruit Unified Sensor | gerenciador de bibliotecas | | ✓ |
 
-**Ligação do DHT11 no Slave:** dados no **GPIO 4** (`DHT_PIN` em `codigos/slave/sensor_dht.h`), VCC em 3,3 V e GND.
+**Ligação do DHT11 no Slave:** dados no **GPIO 42** (`DHT_PIN` em `codigos/slave/sensor_dht.h`), VCC em 3,3 V e GND.
+É o pino da PCI do Slave ([`docs/hardware/`](docs/hardware/README.md)); na montagem em protoboard era o GPIO 4.
 
 **Como os dados viajam.** Cada slot do pacote LoRa tem 25 bytes; 4 deles levam a medida:
 temperatura × 10 (int16) e umidade × 10 (uint16). A codificação está em `medida_sensor.h`, que é
@@ -131,6 +132,33 @@ Na mesma página, em "Gerenciamento de Energia", cada Slave pode ser configurado
 
 Pensado para nós alimentados por bateria; o sono do rádio foi testado na versão 5.5.1 do firmware. Na apresentação todos os nós ficam como repetidor: um nó de
 ponta dormindo passa do limite de 60 s e aparece como "SEM DADOS" no dashboard.
+
+### LEDs de status (PCI do Slave)
+
+A PCI do Slave ([`docs/hardware/`](docs/hardware/README.md)) tem três LEDs, acesos em nível alto (GPIO → resistor → LED → GND), controlados por
+`codigos/slave/led_status.cpp`. Ao ligar, os três acendem juntos por 1 s (teste de lâmpada).
+
+| LED | GPIO | Estado | Significado |
+|---|---|---|---|
+| Azul (conexão) | 4 | aceso fixo | portal de configuração aberto |
+| | | 2 piscadas a cada 5 s | sem rota até o Master |
+| | | 1 piscada a cada 5 s + 1 piscada a cada envio confirmado | com rota (o pai confirmou um envio) |
+| Verde (alimentação) | 5 | aceso fixo | USB conectado |
+| | | 1 piscada lenta a cada 3 s | na bateria |
+| | | 1 piscada rápida a cada 1 s | bateria baixa (< 3,5 V) |
+| Vermelho (falha) | 6 | pisca rápido (100/100 ms) | DHT11 sem leitura, temperatura acima do limite, ESP32 acima de 80 °C ou bateria crítica (< 3,3 V sem USB) |
+| | | apagado | sem falha |
+
+- **Limite de temperatura:** configurável no portal do Slave (cartão "1. Identificação e Sensor"),
+  padrão 50 °C.
+- **USB:** detectado pelo GPIO2 (ADC), que lê o pino 5V por um divisor 68k/100k: USB presente acima de 4,5 V.
+- **Bateria:** lida pelo divisor interno da Heltec (GPIO1, ligado pelo GPIO37). A polaridade do
+  GPIO37 muda conforme a revisão da placa; o firmware testa as duas no boot e mostra no Serial qual
+  funcionou (`[ENERGIA] Divisor da bateria liga com GPIO37 em ...`).
+- O portal do Slave mostra a alimentação (USB/bateria e tensões) e a temperatura interna do ESP32, e
+  o Serial avisa quando o USB entra ou sai e quando uma falha começa ou termina (`[LED] Falha: ...`).
+- No modo "nó de ponta" as piscadas ficam curtas (~40 ms) para economizar bateria.
+- Tudo funciona por `millis()`, sem `delay()`: os LEDs não atrasam o rádio nem o sensor.
 
 ## O flow no Node-RED
 

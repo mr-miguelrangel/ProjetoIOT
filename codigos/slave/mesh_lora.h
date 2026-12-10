@@ -11,7 +11,7 @@
 #define MAX_SLOTS_BANCO 5
 
 // Versão exibida no boot, na tela SISTEMA e no Serial.
-#define VERSAO_SLAVE "v5.6.0"
+#define VERSAO_SLAVE "v5.7.0"
 
 // 🔹 BO-3: struct LoRaPacket (antiga, não usada) removida daqui. O pacote real
 // de 25 bytes trafegado hoje é o SlotTelemetria, definido e usado só dentro de
@@ -21,6 +21,8 @@
 void lora_mesh_inicializar(SSD1306Wire* displayExterno);
 void lora_mesh_processar();
 bool lora_mesh_radio_dormindo();
+bool lora_mesh_tem_rota();         // Tem pai e ele já confirmou (ACK) um envio?
+uint32_t lora_mesh_total_acks();   // Quantos ACKs do pai chegaram desde o boot (LED azul).
 void lora_mesh_receber_pacote(uint8_t* payload, uint16_t size, int16_t rssi, int8_t snr);
 
 #endif // MESH_LORA_H

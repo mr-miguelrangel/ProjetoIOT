@@ -3,6 +3,7 @@
 #include "config_radio.h"
 #include "perfil_sono.h"
 #include "portal_seguro.h"
+#include "led_status.h"
 
 // --- Instâncias de Servidores do Modo Configuração ---
 WebServer server(80);
@@ -58,6 +59,25 @@ void enviarPaginaHTML() {
     // 🔹 ITEM 3: Bloco de Status Informativo contendo o ID do Pai Dinâmico/Automático
     html += "<div class='status-box'>";
     html += "<strong>Última rota confirmada (ID do pai):</strong> " + (parentID.length() > 0 ? parentID : "Sem rota confirmada") + "<br>";
+    String alimentacao = "Bateria";
+    if (led_status_usb()) {
+        alimentacao = "USB (";
+        alimentacao += String(led_status_tensao_usb(), 2);
+        alimentacao += " V)";
+    }
+    const float vBateria = led_status_tensao_bateria();
+    if (isnan(vBateria)) {
+        alimentacao += " · bateria ainda não medida";
+    } else {
+        alimentacao += " · bateria ";
+        alimentacao += String(vBateria, 2);
+        alimentacao += " V";
+    }
+    html += "<strong>Alimentação:</strong> " + alimentacao + "<br>";
+    const float tChip = led_status_temperatura_chip();
+    if (!isnan(tChip)) {
+        html += "<strong>Temperatura interna do ESP32:</strong> " + String(tChip, 0) + " °C<br>";
+    }
     html += "</div>";
 
     html += "<form action='/salvar' method='POST'>";
@@ -75,6 +95,8 @@ void enviarPaginaHTML() {
     } else {
         html += "<p>Ainda sem leitura válida do sensor.</p>";
     }
+    html += "<label>Limite de temperatura (°C):</label><input type='number' min='1' max='100' name='limiteTemp' value='" + String(limiteTempDht) + "'>";
+    html += "<p>Acima deste valor o LED vermelho (falha) pisca.</p>";
     html += "</div>";
 
     // Conectividade LoRa Mesh
@@ -170,6 +192,12 @@ void tratarSalvarConfig() {
         }
         novoRssi = textoRssi == "0" ? 0 : -(int16_t)magnitude;
     }
+    uint32_t novoLimiteTemp = limiteTempDht;
+    if (server.hasArg("limiteTemp") &&
+        !ConfigRadio::numeroValido(server.arg("limiteTemp").c_str(), 1, 100, novoLimiteTemp)) {
+        server.send(400, "text/plain; charset=utf-8", "Limite de temperatura invalido: use de 1 a 100 C.");
+        return;
+    }
     const bool novoModoCampo = server.hasArg("modoCampoAtivo");
     const bool abriuNvs = preferences.begin("config_params", false);
     const bool gravou = abriuNvs &&
@@ -180,6 +208,7 @@ void tratarSalvarConfig() {
         preferences.putShort("rssiMin", novoRssi) == sizeof(novoRssi) &&
         preferences.putUInt("tPaiMs", novoTimeout) == sizeof(novoTimeout) &&
         preferences.putBool("mCampo", novoModoCampo) == sizeof(uint8_t) &&
+        preferences.putUChar("tLimDht", (uint8_t)novoLimiteTemp) == sizeof(uint8_t) &&
         PerfilSono::salvar(preferences, novaPontaComSono, (uint16_t)novoTempoAtivo, (uint16_t)novoTempoSleep);
     if (abriuNvs) preferences.end();
     if (!gravou) {
@@ -203,6 +232,7 @@ void tratarSalvarConfig() {
     pontaComSono = novaPontaComSono;
     
     modoCampoAtivo = novoModoCampo;
+    limiteTempDht = (uint8_t)novoLimiteTemp;
 
     if (!modoCampoAtivo) {
         Serial.println("[INTERFACE] Sucesso: Parâmetros gravados na NVS Flash! Reiniciando o ESP32...");
@@ -234,7 +264,7 @@ void tratarSalvarConfig() {
     server.send(200, "text/html", htmlPortalSucesso);
     
     delay(2500);
-    ESP.restart(); 
+    ESP.restart();
 }
 
 // --- Funções Principais Exportadas ---
