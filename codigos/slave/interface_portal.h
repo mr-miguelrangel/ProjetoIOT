@@ -11,7 +11,8 @@
 extern bool modoConfiguracaoAtivo; // Sinaliza se o portal AP + DNS estão rodando
 
 // --- Parâmetros Operacionais do Sistema (Definidos no main.cpp / .ino) ---
-// 1. Sensor: DHT11, sem parâmetros configuráveis (ver sensor_dht.h)
+// 1. Sensor: DHT11 (ver sensor_dht.h)
+extern uint8_t limiteTempDht;      // °C: acima disso o LED vermelho pisca (led_status.cpp)
 
 // 2. Conectividade LoRa Mesh
 // 🔹 CORREÇÃO: Declaração externa de MEU_ID adicionada para resolver o erro de compilação do .cpp

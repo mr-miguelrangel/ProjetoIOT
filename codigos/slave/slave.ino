@@ -21,10 +21,11 @@
 #include "perfil_sono.h"
 #include "mesh_lora.h"
 #include "sensor_dht.h"
+#include "led_status.h"
 
 // --- 3. CONFIGURAÇÕES E DEFINIÇÕES DE HARDWARE ---
 #define BOTAO_PGR_PIN 0
-#define VEXT_PIN 21  // Pino de energia dos periféricos (Vext) na V3
+#define VEXT_PIN 36  // Vext na V3 (LOW = ligado; alimenta o OLED). O GPIO21 é o reset do display.
 
 // --- 4. ALOCAÇÃO DE VARIÁVEIS GLOBAIS OPERACIONAIS ---
 uint16_t MEU_ID = 1;
@@ -38,6 +39,7 @@ uint16_t tempoAtivoMin = PerfilSono::ATIVO_PADRAO;
 uint16_t tempoSleepMin = PerfilSono::SONO_PADRAO;
 bool modoCampoAtivo = false;
 bool pontaComSono = false;
+uint8_t limiteTempDht = 50;  // °C, configurável no portal
 extern const unsigned long TEMPO_CICLO_MS = 60UL * 1000UL;
 
 static unsigned long ultimoFiltroSincronismo = 0;
@@ -48,6 +50,13 @@ void setup() {
     Serial.begin(115200);
     delay(500);
     Serial.println("\n[MAIN] --- Inicializando Firmware " VERSAO_SLAVE " Heltec V3 (DHT11) ---");
+
+    // LEDs de status da PCI: teste de lâmpada (os 3 acesos por 1 s) já no começo do boot.
+    led_status_inicializar();
+
+    // Liga o Vext (periféricos/OLED) antes de iniciar o display.
+    pinMode(VEXT_PIN, OUTPUT);
+    digitalWrite(VEXT_PIN, LOW);
 
     // Inicialização automática nativa da Heltec V3
     Mcu.begin(21, 0); // Ajustado com IDs numéricos estáveis
@@ -74,6 +83,8 @@ void setup() {
     if (rssiMinimo < -150 || rssiMinimo > 0) rssiMinimo = -120;
     if (timeoutPaiMs < 60000 || timeoutPaiMs > INT32_MAX) timeoutPaiMs = 86400000UL;
     if (prefs.isKey("mCampo"))     modoCampoAtivo = prefs.getBool("mCampo", false);
+    if (prefs.isKey("tLimDht"))    limiteTempDht = prefs.getUChar("tLimDht", 50);
+    if (limiteTempDht < 1 || limiteTempDht > 100) limiteTempDht = 50;
     PerfilSono::carregar(prefs, pontaComSono, tempoAtivoMin, tempoSleepMin);
     
     prefs.end();
@@ -97,6 +108,8 @@ void setup() {
 }
 
 void loop() {
+  led_status_processar();  // Sempre, inclusive com o portal aberto (LED azul aceso fixo).
+
   if (modoConfiguracaoAtivo) {
     interface_processarPortal();
     return;
