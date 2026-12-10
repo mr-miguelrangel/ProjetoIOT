@@ -239,8 +239,6 @@ do mestre e o grupo "Banco de dados".
 
 ![flow completo no Node-RED](docs/evidencias/flow_node_red.png)
 
-> **Pendente:** uma captura com o Master real enviando dados dos Slaves.
-
 ## Banco de dados (desafio extra)
 
 Todas as leituras válidas são gravadas em um banco **SQLite**, e a página **Histórico** do dashboard
