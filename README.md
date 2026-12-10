@@ -103,6 +103,21 @@ temperatura × 10 (int16) e umidade × 10 (uint16). A codificação está em `me
 e envia a leitura mais recente a cada ciclo (60 s). Um nó que ainda não conseguiu ler o sensor
 continua na malha, mas o Master não publica nada por ele.
 
+### Gravar sem compilar (binários prontos)
+
+Os binários da versão atual ficam em `codigos/master/build/` e `codigos/slave/build/`, na pasta
+`Heltec-esp32.esp32.heltec_wifi_lora_32_V3/` (Master v5.6.0, Slave v5.6.1). Para gravar sem a Arduino IDE, use o
+[esptool](https://docs.espressif.com/projects/esptool/) de dentro dessa pasta (troque `COM13` pela porta da placa):
+
+```sh
+esptool --chip esp32s3 --port COM13 write-flash @flash_args
+```
+
+O `flash_args` lista os quatro arquivos e os endereços, como a IDE faz: bootloader, tabela de
+partições, `boot_app0.bin` e o programa. A configuração salva na placa (ID, rádio, senhas) é mantida.
+Depois de mudar o código, gere os arquivos de novo em **Sketch → Exportar binário compilado** e
+commite junto. Só esses arquivos vão para o git; o resto da pasta `build/` é ignorado (`.gitignore`).
+
 ### Configurar o Master
 
 1. Grave o `codigos/master/` e abra o Serial Monitor (115200): a cada boot ele mostra a senha da rede de

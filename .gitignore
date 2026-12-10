@@ -6,3 +6,13 @@ nodered/*
 # Banco SQLite do histórico (nodered/historico.db = /data/historico.db no container)
 *.db
 *.db-journal
+
+# Binários compilados (Sketch -> Exportar binário compilado): só vão para o git os arquivos
+# que a gravação usa; o resto (.elf, .map, merged.bin, sdkconfig...) é gerado de novo a cada compilação
+codigos/*/build/**
+!codigos/*/build/**/
+!codigos/*/build/*/*.ino.bin
+!codigos/*/build/*/*.ino.bootloader.bin
+!codigos/*/build/*/*.ino.partitions.bin
+!codigos/*/build/*/boot_app0.bin
+!codigos/*/build/*/flash_args
