@@ -24,6 +24,9 @@ mosquitto/mosquitto.conf    # broker na porta 1883, acesso anônimo
 nodered/Dockerfile          # imagem do Node-RED + @flowfuse/node-red-dashboard + node-red-node-sqlite
 nodered/flows.json          # o flow (carregado automaticamente ao subir)
 docs/evidencias/            # capturas de tela do funcionamento
+docs/hardware/              # PCI do Slave: projeto KiCad, ERC/DRC, arquivos de fabricação e encapsulamento
+docs/relatorio/             # relatório final (PDF)
+docs/requisitos/            # levantamento de requisitos (planilha)
 ```
 
 ## Como rodar
@@ -108,6 +111,10 @@ continua na malha, mas o Master não publica nada por ele.
 2. Conecte na rede `MASTER_CONFIG` e abra <http://192.168.4.1/wifi> (usuário `admin`).
 3. Preencha o Wi-Fi, o IP fixo do Master na sua rede e o **Broker MQTT**: o IP do computador onde
    roda o `docker compose`. Salve; o Master reinicia.
+
+Para o Master pegar o IP automaticamente (DHCP), preencha IP e gateway com `0.0.0.0`. É o mais
+prático com o roteador de celular, que pode mudar a faixa de endereços cada vez que é ligado. O IP
+recebido aparece no display e no Serial (`[WIFI] Conectado em ...`).
 
 Se o IP do computador mudar (outra rede, outro dia), basta voltar em `/wifi` e trocar o broker.
 O painel do Master (`http://<ip-do-master>/`) mostra o estado do MQTT, e o display também
@@ -347,6 +354,8 @@ o print mostra as primeiras 40 linhas).
 
 ## Decisões de simplicidade
 
-Por ser uma rede local de laboratório e para manter o projeto mínimo, **não há** autenticação, TLS
-nem backend próprio. Os gráficos da página principal guardam apenas os últimos 30 min em memória;
+Por ser uma rede local de laboratório e para manter o projeto mínimo, o broker MQTT e o Node-RED
+**não têm** autenticação nem TLS, e não há backend próprio. Só os portais de configuração das placas
+são protegidos: a rede `MASTER_CONFIG` ou `SLAVE_CONFIG` tem senha, e o painel do Master pede o
+usuário `admin` nas páginas de configuração. Os gráficos da página principal guardam apenas os últimos 30 min em memória;
 o histórico completo fica no SQLite (seção acima), dentro do próprio Node-RED.
