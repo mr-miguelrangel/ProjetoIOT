@@ -24,6 +24,9 @@ mosquitto/mosquitto.conf    # broker na porta 1883, acesso anônimo
 nodered/Dockerfile          # imagem do Node-RED + @flowfuse/node-red-dashboard + node-red-node-sqlite
 nodered/flows.json          # o flow (carregado automaticamente ao subir)
 docs/evidencias/            # capturas de tela do funcionamento
+docs/hardware/              # PCI do Slave: projeto KiCad, ERC/DRC, arquivos de fabricação e encapsulamento
+docs/relatorio/             # relatório final (PDF)
+docs/requisitos/            # levantamento de requisitos (planilha)
 ```
 
 ## Como rodar
@@ -100,6 +103,21 @@ temperatura × 10 (int16) e umidade × 10 (uint16). A codificação está em `me
 e envia a leitura mais recente a cada ciclo (60 s). Um nó que ainda não conseguiu ler o sensor
 continua na malha, mas o Master não publica nada por ele.
 
+### Gravar sem compilar (binários prontos)
+
+Os binários da versão atual ficam em `codigos/master/build/` e `codigos/slave/build/`, na pasta
+`Heltec-esp32.esp32.heltec_wifi_lora_32_V3/` (Master v5.6.0, Slave v5.6.1). Para gravar sem a Arduino IDE, use o
+[esptool](https://docs.espressif.com/projects/esptool/) de dentro dessa pasta (troque `COM13` pela porta da placa):
+
+```sh
+esptool --chip esp32s3 --port COM13 write-flash @flash_args
+```
+
+O `flash_args` lista os quatro arquivos e os endereços, como a IDE faz: bootloader, tabela de
+partições, `boot_app0.bin` e o programa. A configuração salva na placa (ID, rádio, senhas) é mantida.
+Depois de mudar o código, gere os arquivos de novo em **Sketch → Exportar binário compilado** e
+commite junto. Só esses arquivos vão para o git; o resto da pasta `build/` é ignorado (`.gitignore`).
+
 ### Configurar o Master
 
 1. Grave o `codigos/master/` e abra o Serial Monitor (115200): a cada boot ele mostra a senha da rede de
@@ -108,6 +126,10 @@ continua na malha, mas o Master não publica nada por ele.
 2. Conecte na rede `MASTER_CONFIG` e abra <http://192.168.4.1/wifi> (usuário `admin`).
 3. Preencha o Wi-Fi, o IP fixo do Master na sua rede e o **Broker MQTT**: o IP do computador onde
    roda o `docker compose`. Salve; o Master reinicia.
+
+Para o Master pegar o IP automaticamente (DHCP), preencha IP e gateway com `0.0.0.0`. É o mais
+prático com o roteador de celular, que pode mudar a faixa de endereços cada vez que é ligado. O IP
+recebido aparece no display e no Serial (`[WIFI] Conectado em ...`).
 
 Se o IP do computador mudar (outra rede, outro dia), basta voltar em `/wifi` e trocar o broker.
 O painel do Master (`http://<ip-do-master>/`) mostra o estado do MQTT, e o display também
@@ -232,8 +254,6 @@ do mestre e o grupo "Banco de dados".
 
 ![flow completo no Node-RED](docs/evidencias/flow_node_red.png)
 
-> **Pendente:** uma captura com o Master real enviando dados dos Slaves.
-
 ## Banco de dados (desafio extra)
 
 Todas as leituras válidas são gravadas em um banco **SQLite**, e a página **Histórico** do dashboard
@@ -347,6 +367,8 @@ o print mostra as primeiras 40 linhas).
 
 ## Decisões de simplicidade
 
-Por ser uma rede local de laboratório e para manter o projeto mínimo, **não há** autenticação, TLS
-nem backend próprio. Os gráficos da página principal guardam apenas os últimos 30 min em memória;
+Por ser uma rede local de laboratório e para manter o projeto mínimo, o broker MQTT e o Node-RED
+**não têm** autenticação nem TLS, e não há backend próprio. Só os portais de configuração das placas
+são protegidos: a rede `MASTER_CONFIG` ou `SLAVE_CONFIG` tem senha, e o painel do Master pede o
+usuário `admin` nas páginas de configuração. Os gráficos da página principal guardam apenas os últimos 30 min em memória;
 o histórico completo fica no SQLite (seção acima), dentro do próprio Node-RED.

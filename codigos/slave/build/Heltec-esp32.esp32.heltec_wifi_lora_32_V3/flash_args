@@ -1,0 +1,5 @@
+--flash-mode dio --flash-freq 80m --flash-size 8MB  
+0x0 slave.ino.bootloader.bin  
+0x8000 slave.ino.partitions.bin  
+0xe000 boot_app0.bin  
+0x10000 slave.ino.bin 
