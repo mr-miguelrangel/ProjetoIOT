@@ -11,7 +11,7 @@
 #define MAX_SLOTS_BANCO 5
 
 // Versão exibida no boot, na tela SISTEMA e no Serial.
-#define VERSAO_SLAVE "v5.7.0"
+#define VERSAO_SLAVE "v5.6.1"
 
 // 🔹 BO-3: struct LoRaPacket (antiga, não usada) removida daqui. O pacote real
 // de 25 bytes trafegado hoje é o SlotTelemetria, definido e usado só dentro de
