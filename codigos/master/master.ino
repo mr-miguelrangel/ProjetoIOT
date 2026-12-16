@@ -271,6 +271,13 @@ void OnRxDone(uint8_t* payload, uint16_t size, int16_t rssi, int8_t snr) {
           Serial.printf("[TELEMETRIA] No %u | T=%.1f C | U=%.1f %% | HB=%u | RSSI=%d dBm | Idade=%us\n",
                         slots[i].idOrigem, MedidaSensor::temperatura(medida), MedidaSensor::umidade(medida),
                         slots[i].hb, rssi, latencia);
+#ifdef MODO_TESTE_FAILOVER
+          Serial.printf("[TESTE_FAILOVER] {\"evento\":\"MASTER_RX\",\"no\":%u,\"remetente\":%u,"
+                        "\"hb\":%u,\"rssi\":%d,\"temp\":%.1f,\"umid\":%.1f,\"revisao\":%llu,\"t_ms\":%lu}\n",
+                        slots[i].idOrigem, remetente, slots[i].hb, rssi,
+                        MedidaSensor::temperatura(medida), MedidaSensor::umidade(medida),
+                        (unsigned long long)slots[i].revisaoOrigem, millis());
+#endif
           // Fila cheia (broker lento ou fora): a leitura não é publicada, o rádio segue.
           const LeituraMqtt leitura = {slots[i].idOrigem, medida, rssi};
           if (filaMqtt && xQueueSend(filaMqtt, &leitura, 0) != pdTRUE)
@@ -434,8 +441,15 @@ static void publicarLeitura(const LeituraMqtt& leitura) {
   snprintf(topico, sizeof(topico), "idc/sensores/no%u/leituras", leitura.id);
   snprintf(payload, sizeof(payload), "{\"temperatura\":%.1f,\"umidade\":%.1f,\"rssi\":%d}",
            MedidaSensor::temperatura(leitura.medida), MedidaSensor::umidade(leitura.medida), leitura.rssi);
-  if (mqtt.publish(topico, payload)) Serial.printf("[MQTT] %s %s\n", topico, payload);
-  else Serial.printf("[MQTT] Falha ao publicar em %s.\n", topico);
+  if (mqtt.publish(topico, payload)) {
+    Serial.printf("[MQTT] %s %s\n", topico, payload);
+#ifdef MODO_TESTE_FAILOVER
+    Serial.printf("[TESTE_FAILOVER] {\"evento\":\"MASTER_MQTT_PUB\",\"no\":%u,\"t_ms\":%lu}\n",
+                  leitura.id, millis());
+#endif
+  } else {
+    Serial.printf("[MQTT] Falha ao publicar em %s.\n", topico);
+  }
 }
 
 void processarMqtt() {

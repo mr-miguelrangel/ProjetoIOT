@@ -1,0 +1,37 @@
+cenario,grupo,sf,taxa_perda,no_alvo,pai_anterior_id,novo_pai_id,novo_hb,tentativas_busca,tempo_deteccao_ms,tempo_reconexao_ms,tempo_total_ms,tempo_ate_nuvem_ms,confirmado_master,confirmado_mqtt,confirmado_sqlite,sqlite_id,sucesso
+failover_simples_2_para_2,deterministico,7,0.0,1,201,202,2,2,15840,31170,47010,31170,True,True,True,66,True
+failover_direto_master_2_para_1,deterministico,7,0.0,1,201,101,1,1,14630,13350,27980,13351,True,True,True,67,True
+failover_multihop_2_para_3,deterministico,7,0.0,1,201,203,3,1,15060,15970,31030,15970,True,True,True,68,True
+multiplas_buscas_zona_morta,deterministico,7,0.0,1,201,202,2,3,14860,48110,62970,48111,True,True,True,69,True
+falha_cascata_pais_perdidos,deterministico,7,0.0,1,201,203,2,2,16450,42520,58970,42521,True,True,True,70,True
+perda_por_mudanca_hb,deterministico,7,0.0,1,201,202,2,1,15600,15430,31030,15430,True,True,True,71,True
+bateria_estatistica,SF7 / 0%,7,0.0,1,201,202,2,1,15880,13080,28960,13083,True,True,True,72,True
+bateria_estatistica,SF7 / 0%,7,0.0,1,201,202,2,1,16690,15300,31990,15303,True,True,True,73,True
+bateria_estatistica,SF7 / 0%,7,0.0,1,201,202,2,1,15960,15020,30980,15023,True,True,True,74,True
+bateria_estatistica,SF7 / 0%,7,0.0,1,201,202,2,1,16220,15760,31980,15761,True,True,True,75,True
+bateria_estatistica,SF7 / 0%,7,0.0,1,201,202,2,1,14260,13760,28020,13760,True,True,True,76,True
+bateria_estatistica,SF7 / 10%,7,0.1,1,201,202,2,1,15790,20140,35930,20141,True,True,True,77,True
+bateria_estatistica,SF7 / 10%,7,0.1,1,201,202,2,2,14720,32650,47370,32650,True,True,True,78,True
+bateria_estatistica,SF7 / 10%,7,0.1,1,201,202,2,1,14790,12230,27020,12230,True,True,True,79,True
+bateria_estatistica,SF7 / 10%,7,0.1,1,201,202,2,1,14900,14340,29240,14343,True,True,True,80,True
+bateria_estatistica,SF7 / 10%,7,0.1,1,201,202,2,1,17060,14930,31990,14930,True,True,True,81,True
+bateria_estatistica,SF7 / 20%,7,0.2,1,202,65535,0,0,0,0,0,,False,False,False,,False
+bateria_estatistica,SF7 / 20%,7,0.2,1,201,202,2,4,16170,76970,93140,76970,True,True,True,82,True
+bateria_estatistica,SF7 / 20%,7,0.2,1,201,202,2,1,15390,20010,35400,20011,True,True,True,83,True
+bateria_estatistica,SF7 / 20%,7,0.2,1,201,202,2,2,16340,37390,53730,37391,True,True,True,84,True
+bateria_estatistica,SF7 / 20%,7,0.2,1,202,202,2,3,34220,57170,91390,57170,True,True,True,85,True
+bateria_estatistica,SF10 / 0%,10,0.0,1,201,202,2,1,27510,19510,47020,19513,True,True,True,86,True
+bateria_estatistica,SF10 / 0%,10,0.0,1,201,202,2,1,26370,26240,52610,26240,True,True,True,87,True
+bateria_estatistica,SF10 / 0%,10,0.0,1,201,202,2,1,29540,18470,48010,18470,True,True,True,88,True
+bateria_estatistica,SF10 / 0%,10,0.0,1,201,202,2,1,35720,19300,55020,19300,True,True,True,89,True
+bateria_estatistica,SF10 / 0%,10,0.0,1,201,202,2,1,34220,20740,54960,20740,True,True,True,90,True
+bateria_estatistica,SF10 / 10%,10,0.1,1,201,202,2,1,26360,19410,45770,19410,True,True,True,91,True
+bateria_estatistica,SF10 / 10%,10,0.1,1,201,202,2,1,38290,18740,57030,18740,True,True,True,92,True
+bateria_estatistica,SF10 / 10%,10,0.1,1,201,202,2,1,23190,17810,41000,17810,True,True,True,93,True
+bateria_estatistica,SF10 / 10%,10,0.1,1,201,202,2,1,44700,20300,65000,20301,True,True,True,94,True
+bateria_estatistica,SF10 / 10%,10,0.1,1,202,65535,0,0,0,0,0,,False,False,False,,False
+bateria_estatistica,SF10 / 20%,10,0.2,1,202,202,2,3,30650,82340,112990,82340,True,True,True,95,True
+bateria_estatistica,SF10 / 20%,10,0.2,1,65535,65535,0,0,0,0,0,,False,False,False,,False
+bateria_estatistica,SF10 / 20%,10,0.2,1,201,202,2,1,40500,28670,69170,28672,True,True,True,96,True
+bateria_estatistica,SF10 / 20%,10,0.2,1,201,202,2,1,29010,39610,68620,39619,True,True,True,97,True
+bateria_estatistica,SF10 / 20%,10,0.2,1,201,202,2,1,27270,35950,63220,35950,True,True,True,98,True
