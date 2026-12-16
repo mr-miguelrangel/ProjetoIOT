@@ -76,6 +76,18 @@ static bool paiRespondendo = false;
 static uint32_t totalAcksPai = 0;  // Cada ACK do pai faz o LED azul piscar (led_status.cpp)
 static uint32_t timestampSucessoMs = 0;
 
+#ifdef MODO_TESTE_FAILOVER
+// Instrumentacao leve de bancada (ADR 0001): ativa somente com -DMODO_TESTE_FAILOVER.
+static uint32_t testeBuscasDesdePerda = 0;
+static uint32_t testeTotalBuscas = 0;
+static unsigned long testeT0FalhaMs = 0;
+static unsigned long testeT1PerdaMs = 0;
+static unsigned long testeT2PrimeiraBuscaMs = 0;
+static uint16_t testePaiAnterior = 65535;
+static bool testeSilenciado = false;
+static String testeCmdBuf;
+#endif
+
 // Variáveis de eleição na janela de busca
 static uint16_t melhorPaiID = 65535;
 static uint8_t melhorPaiHB = 255;
@@ -186,6 +198,14 @@ static int ordemFalha(uint16_t id) {
 
 static void perderPai() {
   Serial.printf("[MESH] Rota pelo pai %u perdida. Leituras mantidas na fila.\n", meuPaiID);
+#ifdef MODO_TESTE_FAILOVER
+  testePaiAnterior = meuPaiID;
+  testeT1PerdaMs = millis();
+  testeBuscasDesdePerda = 0;
+  testeT2PrimeiraBuscaMs = 0;
+  Serial.printf("[TESTE_FAILOVER] {\"evento\":\"PERDA_PAI\",\"no\":%u,\"pai_anterior\":%u,\"t_ms\":%lu,\"t0_ms\":%lu}\n",
+                MEU_ID, testePaiAnterior, testeT1PerdaMs, testeT0FalhaMs);
+#endif
   int posicao = ordemFalha(meuPaiID);
   if (posicao < 0) {
     posicao = totalPaisPerdidos < MAX_NOS_BASE ? totalPaisPerdidos++ : 0;
@@ -301,6 +321,12 @@ void lora_mesh_inicializar(SSD1306Wire* displayExterno) {
 
 // --- Processador de Pacotes Inteligente Modificado ---
 void lora_mesh_receber_pacote(uint8_t* payload, uint16_t size, int16_t rssi, int8_t snr) {
+#ifdef MODO_TESTE_FAILOVER
+  if (testeSilenciado) {
+    Radio.Rx(0);
+    return;
+  }
+#endif
   if (transmitindoDados || enviandoRespostaAuxiliar) return;
   if (payload == nullptr || size < sizeof(SlotTelemetria) ||
       size > sizeof(PacoteSeisSlots) || size % sizeof(SlotTelemetria) != 0) {
@@ -395,6 +421,20 @@ void lora_mesh_receber_pacote(uint8_t* payload, uint16_t size, int16_t rssi, int
           totalPaisPerdidos = 0;
           Serial.printf("[MESH] Rota confirmada via %u (%u saltos, RSSI %d dBm).\n",
                         meuPaiID, baseDispositivos[0].hb, rssi);
+#ifdef MODO_TESTE_FAILOVER
+          const unsigned long agoraTeste = millis();
+          const unsigned long dtReconexao = testeT1PerdaMs ? (agoraTeste - testeT1PerdaMs) : 0;
+          const unsigned long dtTotal = testeT0FalhaMs ? (agoraTeste - testeT0FalhaMs) : 0;
+          Serial.printf("[TESTE_FAILOVER] {\"evento\":\"ROTA_CONFIRMADA\",\"no\":%u,\"pai_anterior\":%u,"
+                        "\"novo_pai\":%u,\"novo_hb\":%u,\"rssi\":%d,\"tentativas_busca\":%lu,"
+                        "\"t_ms\":%lu,\"tempo_reconexao_ms\":%lu,\"tempo_total_ms\":%lu}\n",
+                        MEU_ID, testePaiAnterior, meuPaiID, baseDispositivos[0].hb, rssi,
+                        (unsigned long)testeBuscasDesdePerda, agoraTeste, dtReconexao, dtTotal);
+          testeT0FalhaMs = 0;
+          testeT1PerdaMs = 0;
+          testeT2PrimeiraBuscaMs = 0;
+          testeBuscasDesdePerda = 0;
+#endif
         }
         paiRespondendo = true;
         ultimoContatoPaiMs = millis();
@@ -524,6 +564,41 @@ void lora_mesh_processar() {
   // 🔹 CORREÇÃO PARTE 1: Sincroniza dinamicamente a tabela do rádio com o ID atualizado via AP
   baseDispositivos[0].idOrigem = MEU_ID; 
 
+#ifdef MODO_TESTE_FAILOVER
+  while (Serial.available() > 0) {
+    char c = (char)Serial.read();
+    if (c == '\r') continue;
+    if (c == '\n') {
+      testeCmdBuf.trim();
+      if (testeCmdBuf == "SILENCE_ON") {
+        testeSilenciado = true;
+        Serial.printf("[TESTE_FAILOVER] {\"evento\":\"SILENCE\",\"no\":%u,\"ativo\":true,\"t_ms\":%lu}\n",
+                      MEU_ID, millis());
+      } else if (testeCmdBuf == "SILENCE_OFF") {
+        testeSilenciado = false;
+        Serial.printf("[TESTE_FAILOVER] {\"evento\":\"SILENCE\",\"no\":%u,\"ativo\":false,\"t_ms\":%lu}\n",
+                      MEU_ID, millis());
+      } else if (testeCmdBuf == "FORCE_DROP") {
+        if (meuPaiID != 65535) {
+          testeT0FalhaMs = millis();
+          perderPai();
+        }
+      } else if (testeCmdBuf == "STATUS") {
+        Serial.printf("[TESTE_FAILOVER] {\"evento\":\"STATUS\",\"no\":%u,\"pai\":%u,\"hb\":%u,"
+                      "\"online\":%s,\"pai_respondendo\":%s,\"silenciado\":%s,\"total_buscas\":%lu,\"t_ms\":%lu}\n",
+                      MEU_ID, meuPaiID, baseDispositivos[0].hb,
+                      dispositivoOnline ? "true" : "false",
+                      paiRespondendo ? "true" : "false",
+                      testeSilenciado ? "true" : "false",
+                      (unsigned long)testeTotalBuscas, millis());
+      }
+      testeCmdBuf = "";
+    } else if (testeCmdBuf.length() < 48) {
+      testeCmdBuf += c;
+    }
+  }
+#endif
+
   tratarBotaoPGR();
   extern bool modoConfiguracaoAtivo;
   if (modoConfiguracaoAtivo) return;
@@ -630,6 +705,15 @@ void lora_mesh_processar() {
         if (numeroBusca == 0) numeroBusca = 1;
         gritoSocorro.revisaoOrigem = numeroBusca;
         ProtocoloMesh::marcar(gritoSocorro.valoresPinos, ProtocoloMesh::Busca);
+#ifdef MODO_TESTE_FAILOVER
+        ++testeBuscasDesdePerda;
+        ++testeTotalBuscas;
+        if (testeBuscasDesdePerda == 1) testeT2PrimeiraBuscaMs = millis();
+        Serial.printf("[TESTE_FAILOVER] {\"evento\":\"BUSCA_INICIADA\",\"no\":%u,\"tentativa\":%lu,"
+                      "\"total_buscas\":%lu,\"busca_id\":%lu,\"t_ms\":%lu}\n",
+                      MEU_ID, (unsigned long)testeBuscasDesdePerda, (unsigned long)testeTotalBuscas,
+                      (unsigned long)numeroBusca, millis());
+#endif
         enviandoRespostaAuxiliar = true;
         Radio.Send((uint8_t*)&gritoSocorro, sizeof(SlotTelemetria));
       }
@@ -687,6 +771,9 @@ static void dispararProximoBlocoBase() {
   }
 
   ++tentativasBloco;
+#ifdef MODO_TESTE_FAILOVER
+  if (tentativasBloco == 1) testeT0FalhaMs = millis();
+#endif
   aguardandoAck = false;
   transmitindoDados = true;
   Serial.printf("[MESH-DATA-TX] Bloco %lu para %u, %d slots, tentativa %u.\n",
